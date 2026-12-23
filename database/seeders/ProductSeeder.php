@@ -1292,8 +1292,8 @@ class ProductSeeder extends Seeder
             $features = $data['features'] ?? [];
             unset($data['features']);
 
-            // Default image placeholder
-            $data['image']      = $data['image'] ?? 'ProductImages/placeholder.jpg';
+            // Image from public/ProductImages, matched by product name
+            $data['image']      = $data['image'] ?? ProductImageMap::for($data['name']);
             $data['status_id']  = 1;
             $data['created_at'] = $now;
             $data['updated_at'] = $now;

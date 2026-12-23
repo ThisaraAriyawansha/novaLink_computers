@@ -121,6 +121,7 @@ class ShopOwnerSeeder extends Seeder
         ];
 
         foreach ($products as $product) {
+            $product['image'] = ProductImageMap::for($product['name']);
             DB::table('products')->insertOrIgnore($product);
         }
     }
