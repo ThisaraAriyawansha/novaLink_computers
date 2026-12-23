@@ -11,7 +11,8 @@ class CreateProductImagesTable extends Migration
         if (!Schema::hasTable('product_images')) {
             Schema::create('product_images', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedBigInteger('product_id');
+                // Must match products.id (signed INT) or the foreign key fails with errno 150.
+                $table->integer('product_id');
                 $table->string('image_path');
                 $table->timestamps();
                 $table->foreign('product_id')->references('id')->on('products')->onDelete('cascade');
