@@ -236,13 +236,13 @@
                 <div class="flex flex-col sm:flex-row justify-between items-center">
                 <!-- Left side -->
                 <p class="text-sm text-white font-inter mb-2 sm:mb-0" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: white;">
-                    © 2025 All rights reserved by NovaLink Computers.
+                    © {{ date('Y') }} All rights reserved by NovaLink Computers.
                 </p>
 
                 <!-- Right side -->
                 <div class="space-x-4 text-sm text-white font-inter">
-                    <a href="#" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: white;">Privacy Policy</a>
-                    <a href="#"style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: white;" >Terms of Use</a>
+                    <a href="{{ route('privacy.policy') }}" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: white;">Privacy Policy</a>
+                    <a href="{{ route('terms.of.use') }}" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; color: white;">Terms of Use</a>
                 </div>
                 </div>
             </div>

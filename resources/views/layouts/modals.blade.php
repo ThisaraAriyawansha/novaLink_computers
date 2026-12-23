@@ -67,7 +67,7 @@
                                     </div>
 
                                     <p class="product-description" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">
-                                        At Udarata Computers, we bring you an extensive range of laptops designed to meet every need and budget. Whether you're a gamer seeking high-performance machines, a professional looking for reliable work laptops, or a student in need of a lightweight device for studies, we have the perfect laptop for you.
+                                        At NovaLink Computers, we bring you an extensive range of laptops designed to meet every need and budget. Whether you're a gamer seeking high-performance machines, a professional looking for reliable work laptops, or a student in need of a lightweight device for studies, we have the perfect laptop for you.
                                     </p>
 
                                     <div class="pro-details-quality hidden" style="display: none;">

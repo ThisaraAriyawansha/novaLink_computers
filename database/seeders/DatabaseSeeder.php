@@ -21,6 +21,8 @@ class DatabaseSeeder extends Seeder
             ProductSeeder::class,
             PCBuildProductSeeder::class,
             ShopOwnerSeeder::class,
+            ProductGallerySeeder::class, // after all product seeders
+            BlogSeeder::class,
         ]);
     }
 }

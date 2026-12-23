@@ -2,7 +2,7 @@
 <!-- bottom-page -->
 <div class="bottom-page">
     <div class="footer-content">
-        <div class="footer-text">2025 © All Rights Reserved | NovaLink Computers</div>
+        <div class="footer-text">{{ date('Y') }} © All Rights Reserved | NovaLink Computers</div>
     </div>
 </div>
 <!-- /bottom-page -->
