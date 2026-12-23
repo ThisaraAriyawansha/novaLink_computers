@@ -1233,6 +1233,13 @@ body.offcanvas-open {
   background-color: #fff !important;
 }
 
+.offcanvas.offcanvas-cart .inner .head .offcanvas-close::before,
+.offcanvas.offcanvas-cart .inner .head .offcanvas-close::after,
+.offcanvas.offcanvas-wishlist .inner .head .offcanvas-close::before,
+.offcanvas.offcanvas-wishlist .inner .head .offcanvas-close::after {
+  background-color: #fff;
+}
+
 .offcanvas .inner .head .offcanvas-close:hover:before {
   -webkit-transform: rotate(180deg);
   transform: rotate(180deg);

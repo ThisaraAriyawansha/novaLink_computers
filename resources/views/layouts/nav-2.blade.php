@@ -353,7 +353,7 @@
     <div class="inner flex flex-col h-full">
         <div class="head flex items-center justify-between p-4 border-b border-gray-800">
             <span class="title text-lg font-semibold text-white">Cart</span>
-            <button class="offcanvas-close bg-white text-gray-300 hover:text-white text-2xl font-light w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-800 transition-colors duration-200">&times;</button>
+            <button class="offcanvas-close text-gray-300 hover:text-white text-2xl font-light w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-800 transition-colors duration-200">&times;</button>
         </div>
         <div class="body flex-1 overflow-y-auto p-4">
             <ul class="minicart-product-list space-y-4">
@@ -375,7 +375,7 @@
     <div class="inner flex flex-col h-full">
         <div class="head flex items-center justify-between p-4 border-b border-gray-800">
             <span class="title text-lg font-semibold text-white">Wishlist</span>
-            <button class="offcanvas-close bg-white text-gray-300 hover:text-white text-2xl font-light w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-800 transition-colors duration-200">&times;</button>
+            <button class="offcanvas-close text-gray-300 hover:text-white text-2xl font-light w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-800 transition-colors duration-200">&times;</button>
         </div>
         <div class="body flex-1 overflow-y-auto p-4">
             <ul class="miniwishlist-product-list space-y-4">
