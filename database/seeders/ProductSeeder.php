@@ -1283,17 +1283,126 @@ class ProductSeeder extends Seeder
                 'qty'              => 999,
             ],
 
+            // ─────────────────────────────────────────────────────────────────
+            // FROM DB/novalink_computers_3.sql (these have gallery images —
+            // see ProductGallerySeeder). Values copied as-is from the dump.
+            // ─────────────────────────────────────────────────────────────────
+            [
+                'name'             => 'ASUS VIVOBOOK E1504G',
+                'brand'            => 'ASUS',
+                'type'             => 'LAPTOPS',
+                'tags'             => 'DEAL OF THE DAYS',
+                'description'      => '<p>Stamp your style on the world with Vivobook 15, the feature-packed laptop that makes it easy to get things done, anywhere. Everything about Vivobook 15 is bold and improved, from its powerful 13th Gen Intel® Core™ processor to its crisp and clear display, 180° lay-flat hinge, modern colors and sleek geometric design. Make a fresh start today with Vivobook 15!</p>',
+                'discounted_price' => 120000,
+                'retail_price'     => 150000,
+                'warranty'         => '1 year Warranty',
+                'in_stock'         => 'In Stock',
+                'qty'              => 8,
+                'deal_start'       => '2025-09-10',
+                'deal_end'         => '2027-12-26',
+                'features'         => [
+                    'Display'   => '15-inch OLED',
+                    'Storage'   => '500GB',
+                    'Ram'       => '16GB',
+                    'VGA'       => '4GB',
+                    'Processor' => 'Ryzen 7',
+                ],
+            ],
+            [
+                'name'             => 'ASUS TUF GAMING F15',
+                'brand'            => 'ASUS',
+                'type'             => 'LAPTOPS',
+                'tags'             => 'DEAL OF THE DAYS',
+                'description'      => '<p>Geared for serious gaming and rocking a slick new style, TUF Gaming F15 is a feature-packed Windows 11 Home gaming laptop with the power to carry you to victory. The new GeForce RTX 2050 GPU delivers fluid gameplay on, while the potent Intel Core i5 11th gen H-Series CPU is bolstered by improved cooling that amps CPU performance and keeps acoustics stealthy. A TUF’s military-grade durability keeps you on your best game anywhere.</p>',
+                'discounted_price' => 255000,
+                'retail_price'     => 265000,
+                'warranty'         => '1 year Warranty',
+                'in_stock'         => 'Out of Stock',
+                'qty'              => 199,
+                'deal_start'       => '2025-04-18',
+                'deal_end'         => '2027-04-30',
+                'features'         => [
+                    'Ram' => '32GB',
+                ],
+            ],
+            [
+                'name'             => 'ASUS ZENBOOK 14X OLED',
+                'brand'            => 'ASUS',
+                'type'             => 'LAPTOPS',
+                'tags'             => 'DEAL OF THE DAYS',
+                'description'      => 'Operating System: Windows 11 Home - ASUS recommends Windows 11 Pro for business.',
+                'discounted_price' => 255000,
+                'retail_price'     => 255000,
+                'warranty'         => '2 year Warranty',
+                'in_stock'         => 'In Stock',
+                'qty'              => 177,
+                'deal_start'       => '2025-08-02',
+                'deal_end'         => '2025-08-26',
+                'features'         => [
+                    'Ram' => '8GB',
+                    'VGA' => '4GB',
+                ],
+            ],
+            [
+                'name'             => 'HP Pavilion 15',
+                'brand'            => 'Hp',
+                'type'             => 'LAPTOPS',
+                'tags'             => 'DEAL OF THE DAYS',
+                'description'      => 'The HP Pavilion 15 is a well-balanced everyday laptop designed for smooth multitasking and productivity. It features a 13th Gen Intel Core i5 processor, delivering fast and efficient performance for work, study, or entertainment. With 16GB of RAM and a 512GB SSD, it ensures quick boot times, seamless app switching, and ample storage space. The 15.6-inch Full HD display offers vibrant visuals, while Intel Iris Xe Graphics provide crisp rendering for casual gaming and media editing. Ideal for students, professionals, or home users who need reliability with style.',
+                'discounted_price' => 215000,
+                'retail_price'     => 240000,
+                'warranty'         => '1 year Warranty',
+                'in_stock'         => 'In Stock',
+                'qty'              => 188,
+                'deal_start'       => '2025-07-28',
+                'deal_end'         => '2025-08-14',
+                'features'         => [
+                    'Ram' => '8GB',
+                ],
+            ],
+            [
+                'name'             => '1 TB HDD - SpinTech',
+                'brand'            => 'MaxStorage HDD',
+                'type'             => 'STORAGE & NAS',
+                'tags'             => 'New Arrivals',
+                'description'      => '<p>1 TB Hard Disk Drive offering large storage capacity with stable performance and quiet operation.</p>',
+                'discounted_price' => 20000, // as in dump; higher than retail_price
+                'retail_price'     => 15000,
+                'warranty'         => '6 months warranty',
+                'in_stock'         => 'In Stock',
+                'qty'              => 198,
+            ],
+            [
+                'name'             => 'Corsair Vengeance LPX 16GB (2x8GB) DDR4 3200MHz',
+                'brand'            => 'Corsair',
+                'type'             => 'RAM',
+                'tags'             => 'New Arrivals',
+                'description'      => '<p>High-performance DDR4 memory designed for gamers and PC enthusiasts, featuring aluminum heat spreaders and optimized compatibility for Intel and AMD platforms.</p>',
+                'discounted_price' => 12500,
+                'retail_price'     => 14500,
+                'warranty'         => '1 year Warranty',
+                'in_stock'         => 'In Stock',
+                'qty'              => 98,
+            ],
+
         ];
 
         // ── Insert products & features ────────────────────────────────────────
         $now = Carbon::now();
 
+        $inserted = 0;
+
         foreach ($products as $data) {
             $features = $data['features'] ?? [];
             unset($data['features']);
 
-            // Default image placeholder
-            $data['image']      = $data['image'] ?? 'ProductImages/placeholder.jpg';
+            // Skip products that already exist, so re-running doesn't duplicate them
+            if (DB::table('products')->where('name', $data['name'])->exists()) {
+                continue;
+            }
+
+            // Image from public/ProductImages, matched by product name
+            $data['image']      = $data['image'] ?? ProductImageMap::for($data['name']);
             $data['status_id']  = 1;
             $data['created_at'] = $now;
             $data['updated_at'] = $now;
@@ -1311,8 +1420,9 @@ class ProductSeeder extends Seeder
                     'updated_at'    => $now,
                 ]);
             }
+            $inserted++;
         }
 
-        $this->command->info('✓ ' . count($products) . ' products seeded across all categories.');
+        $this->command->info("✓ {$inserted} products seeded across all categories.");
     }
 }

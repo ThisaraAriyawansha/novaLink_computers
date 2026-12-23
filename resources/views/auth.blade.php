@@ -243,9 +243,9 @@
                         </form>
                         <div class="mt-6 text-center text-sm text-gray-600" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">
                             By registering, you agree to our
-                            <a href="#" class="font-medium text-blue-600 hover:text-blue-500" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">Terms of Service</a>
+                            <a href="{{ route('terms.of.use') }}" class="font-medium text-blue-600 hover:text-blue-500" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">Terms of Service</a>
                             and
-                            <a href="#" class="font-medium text-blue-600 hover:text-blue-500" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">Privacy Policy</a>.
+                            <a href="{{ route('privacy.policy') }}" class="font-medium text-blue-600 hover:text-blue-500" style="font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;">Privacy Policy</a>.
                         </div>
                     </div>
                 </div>

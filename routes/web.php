@@ -100,6 +100,8 @@ Route::post('/checkOut', [CheckOutController::class, 'CheckOutShow'])->name('che
 Route::get('/cart', [CartController::class, 'cartShow'])->name('cart');
 Route::get('/wishlist', [CartController::class, 'wishlistShow'])->name('wishlist');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+Route::get('/privacy-policy', [PageController::class, 'privacyPolicy'])->name('privacy.policy');
+Route::get('/terms-of-use', [PageController::class, 'termsOfUse'])->name('terms.of.use');
 Route::get('/singleProduct', [PageController::class, 'singleProduct'])->name('singleProduct');
 Route::get('/our-shop', [PageController::class, 'ourShop'])->name('ourShop');
 Route::get('/get-max-price', [ProductController::class, 'getMaxPrice']);

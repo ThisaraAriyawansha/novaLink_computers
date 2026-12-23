@@ -477,7 +477,7 @@
             </form>
 
             <div class="footer">
-                <p class="footer-text">2025 © All Rights Reserved | NovaLink Computer (Pvt) Ltd</p>
+                <p class="footer-text">{{ date('Y') }} © All Rights Reserved | NovaLink Computer (Pvt) Ltd</p>
             </div>
         </div>
     </div>

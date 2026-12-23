@@ -273,6 +273,30 @@ class PageController extends Controller
         // Return view with product data
         return view('single-product', ['product' => $productData, 'products' => $products]);
     }
-    
+
+    public function privacyPolicy()
+    {
+        return view('privacy-policy', ['products' => $this->navProducts()]);
+    }
+
+    public function termsOfUse()
+    {
+        return view('terms-of-use', ['products' => $this->navProducts()]);
+    }
+
+    // Product list used by the search/chatbot in layouts.nav-2, which expects $products
+    private function navProducts()
+    {
+        return Product::where('status_id', 1)
+            ->get()
+            ->map(function ($product) {
+                return [
+                    'id'        => $product->id,
+                    'name'      => $product->name,
+                    'dis_price' => $product->discounted_price . ' LKR',
+                    'image'     => asset($product->image),
+                ];
+            });
+    }
 }
 

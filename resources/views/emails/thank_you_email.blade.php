@@ -160,7 +160,7 @@
 
     <!-- Footer Section -->
     <div class="email-footer">
-        <p>&copy; 2025 All Rights Reserved | NovaLink Computers.</p>
+        <p>&copy; {{ date('Y') }} All Rights Reserved | NovaLink Computers.</p>
     </div>
 </div>
 

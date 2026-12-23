@@ -174,7 +174,7 @@
 
 
     <div class="reservation-footer">
-        <p>© 2025 All Rights Reserved Udarata Computers | Designed & Developed by Silicon Radon Networks (Pvt) Ltd</p>
+        <p>© {{ date('Y') }} All Rights Reserved NovaLink Computers</p>
     </div>
 
 </body>

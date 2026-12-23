@@ -1220,7 +1220,7 @@ class PCBuildProductSeeder extends Seeder
             $features = $data['features'] ?? [];
             unset($data['features']);
 
-            $data['image']      = 'ProductImages/placeholder.jpg';
+            $data['image']      = ProductImageMap::for($data['name']);
             $data['status_id']  = 1;
             $data['created_at'] = $now;
             $data['updated_at'] = $now;
